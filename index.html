@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Luna Mágica 🌙</title>
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:black;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+
+/* SOBRE */
+.sobre{
+    width:260px;
+    height:160px;
+    background:#111;
+    border:2px solid #a64dff;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    cursor:pointer;
+    font-size:1.3em;
+    box-shadow:0 0 25px #a64dff;
+    transition:0.3s;
+}
+.sobre:hover{ transform:scale(1.05); }
+
+/* GALAXIA */
+.galaxia{
+    position:fixed;
+    width:100%;
+    height:100%;
+    display:none;
+    background:radial-gradient(circle at center, #1a0033, #000);
+}
+
+/* LUNA */
+.luna{
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:radial-gradient(circle at 30% 30%, #eee, #777);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    box-shadow:0 0 60px #ccc;
+    z-index:2;
+}
+
+/* PALABRAS */
+.palabra{
+    position:absolute;
+    white-space:nowrap;
+    color:#ffccff;
+    transition:0.2s;
+    pointer-events:none;
+}
+
+/* TITULO */
+.titulo{
+    position:absolute;
+    top:5%;
+    width:100%;
+    text-align:center;
+    font-size:3em;
+    background:linear-gradient(90deg,#ff00cc,#00ffff);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+</style>
+</head>
+<body>
+
+<div class="sobre" onclick="abrir()">
+    🖤 Toca el sobre
+</div>
+
+<div class="galaxia" id="galaxia">
+    <div class="titulo">🌙 Magia Cósmica 🌙</div>
+    <div class="luna"></div>
+</div>
+
+<script>
+
+let palabras = [];
+let angulos = [];
+let radio = 250;
+
+function abrir(){
+    document.querySelector(".sobre").style.display="none";
+    document.getElementById("galaxia").style.display="block";
+    crearPalabras();
+    animar();
+}
+
+function crearPalabras(){
+    const lista = [
+        "Luz ✨","Magia 🌙","Protección 💜","Esperanza 🌌","Sueños 💫",
+        "Fortaleza 🖤","Amor 💖","Destino ⭐","Energía 🌠","Fe ✨",
+        "Brillo 🌟","Confianza 💜","Alegría 🌙","Armonía 🌌","Paz 🕊️",
+        "Ilusión ✨","Inspiración 🌠","Calma 🌙","Suerte 🍀","Éxito ⭐",
+        "Ternura 💗","Valentía ⚡","Pasión 🔥","Milagro 🌟","Luz eterna 🌙"
+    ];
+
+    lista.forEach((texto,i)=>{
+        const span = document.createElement("div");
+        span.classList.add("palabra");
+        span.innerText = texto;
+        document.getElementById("galaxia").appendChild(span);
+
+        palabras.push(span);
+        angulos.push((i / lista.length) * Math.PI * 2);
+    });
+}
+
+function animar(){
+    const centroX = window.innerWidth / 2;
+    const centroY = window.innerHeight / 2;
+
+    palabras.forEach((palabra,i)=>{
+        angulos[i] += 0.01;
+
+        let x = centroX + radio * Math.cos(angulos[i]);
+        let y = centroY + radio * Math.sin(angulos[i]) * 0.6;
+
+        palabra.style.left = x + "px";
+        palabra.style.top = y + "px";
+
+        // efecto profundidad
+        let escala = 1 + 0.3 * Math.sin(angulos[i]);
+        palabra.style.transform = "translate(-50%, -50%) scale("+escala+")";
+
+        let brillo = 0.5 + 0.5 * Math.sin(angulos[i]);
+        palabra.style.opacity = brillo;
+
+        palabra.style.zIndex = Math.floor(escala * 10);
+    });
+
+    requestAnimationFrame(animar);
+}
+
+</script>
+
+</body>
+</html>
